@@ -43,6 +43,8 @@ spec:
               value: 'https://{{ .Values.global.domain }}'
             - name: VITE_API_URL
               value: 'https://{{ .Values.global.domain }}/api'
+            - name: VITE_HOST
+              value: '{{ .Values.global.domain }}'
             - name: VITE_WS_URL
               value: 'wss://{{ .Values.global.domain }}/ws'
             - name: VITE_MEDIA_URL
