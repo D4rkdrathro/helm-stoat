@@ -55,8 +55,8 @@ spec:
               value: {{ .Values.stoat.config.api.security.captcha.hcaptcha_sitekey | quote }}
             - name: VITE_CFG_ENABLE_VIDEO
               value: {{ .Values.stoat.streaming.enabled | quote }}
-            #- name: VITE_DEV_GIFBOX_URL
-              #value: 'https://{{ .Values.global.domain }}/gifbox'
+            - name: VITE_DEV_GIFBOX_URL
+              value: 'https://{{ .Values.global.domain }}/gifbox'
           livenessProbe:
             {{- if .Values.web.livenessProbe }}
             {{- toYaml .Values.web.livenessProbe | nindent 12 }}
