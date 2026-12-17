@@ -240,24 +240,24 @@ spec:
   hostnames:
     - {{ .Values.global.domain  | quote }}
   rules:
-    - backendRefs:
-        - group: ''
-          kind: Service
-          name: {{ $fullName }}-gifbox
-          port: {{ .Values.global.gifbox.port }}
-      matches:
-        - path:
-            type: PathPrefix
-            value: /gifbox/api/stoat/v1
-      timeouts:
-        request: 3600s
-        backendRequest: 3600s
-      filters:
-        - type: URLRewrite
-          urlRewrite:
-            path:
-              type: ReplacePrefixMatch
-              replacePrefixMatch: /
+#    - backendRefs:
+#        - group: ''
+#          kind: Service
+#          name: {{ $fullName }}-gifbox
+#          port: {{ .Values.global.gifbox.port }}
+#      matches:
+#        - path:
+#            type: PathPrefix
+#            value: /gifbox/api/stoat/v1
+#      timeouts:
+#        request: 3600s
+#        backendRequest: 3600s
+#      filters:
+#        - type: URLRewrite
+#          urlRewrite:
+#            path:
+#              type: ReplacePrefixMatch
+#              replacePrefixMatch: /
     - backendRefs:
         - group: ''
           kind: Service
