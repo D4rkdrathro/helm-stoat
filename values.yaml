@@ -44,7 +44,8 @@ global:
     encryption_key: ''
     livekit_key: ''  # openssl rand -hex 6
     livekit_secret: ''  # openssl rand -hex 24
-
+    tenor_key: ''  # gifbox.me API key (optional)
+    
   ingress:
     enabled: false
     className: ''
