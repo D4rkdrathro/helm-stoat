@@ -60,3 +60,16 @@ Create the name of the service account to use
 {{- default "default" .Values.global.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+#require S3
+{{- define "stoat.validateS3" -}}
+{{- $s3 := .Values.stoat.config.files.s3 -}}
+{{- $_ := required "stoat.config.files.s3.endpoint is required. Stoat stores uploads in S3-compatible storage (e.g. https://s3.us-west-004.backblazeb2.com)" $s3.endpoint -}}
+{{- if not (regexMatch "^https?://" $s3.endpoint) -}}
+{{- fail "stoat.config.files.s3.endpoint must start with http:// or https://" -}}
+{{- end -}}
+{{- $_ := required "stoat.config.files.s3.region is required" $s3.region -}}
+{{- $_ := required "stoat.config.files.s3.default_bucket is required" $s3.default_bucket -}}
+{{- $_ := required "stoat.config.files.s3.access_key_id is required" $s3.access_key_id -}}
+{{- $_ := required "stoat.config.files.s3.secret_access_key is required" $s3.secret_access_key -}}
+{{- end -}}
